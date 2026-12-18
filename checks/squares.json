@@ -1,0 +1,23 @@
+{
+  "exact_remainders": [
+    0,
+    0,
+    0
+  ],
+  "cap": "sqrt(39)/24 + 3/8",
+  "bound": "(144 - 16*sqrt(39))/7",
+  "integer_polynomial": [
+    28064799,
+    -37028880,
+    12217960
+  ],
+  "rational_gap": "437/1187928",
+  "pauli_gram_eigenvalues": [
+    1,
+    1,
+    1,
+    1,
+    4,
+    4
+  ]
+}

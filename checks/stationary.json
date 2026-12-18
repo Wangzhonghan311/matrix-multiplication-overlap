@@ -1,0 +1,8 @@
+{
+  "cases": 96,
+  "max_abs_error": 4.263256414560601e-14,
+  "wrong_adjoint_rejected": 96,
+  "inactive_edge_cases": 36,
+  "three_or_more_active": 59,
+  "bessel_equality": 35
+}

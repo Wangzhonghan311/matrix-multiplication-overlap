@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Matrix multiplication overlap: a border rank bound and local maxima},pdfauthor={Zhonghan Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\F}{\mathrm F}
+\newcommand{\br}{\underline{\mathrm R}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\setlength{\parskip}{.25em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Matrix multiplication overlap\\[3pt] {\Large A border rank bound and local maxima}\par}
+\medskip
+{\large Zhonghan Wang\par}
+{\small Preprint v1.0.0 \quad 18 December 2026 \quad
+\href{https://doi.org/10.5281/zenodo.25364390}{doi:10.5281/zenodo.25364390}}
+\end{center}
+\begin{abstract}
+We bound the part of the matrix multiplication coefficient tensor that can
+be captured by four complex products, even in a limit. Measured by squared
+Frobenius projection, the overlap is at most $96/(9+\sqrt{39})$, uniformly
+in the matrix size. A stationarity condition identifies two orthonormal
+systems on each shared index. A quadratic estimate for probability vectors
+forces two index sizes down to two, where a skew-symmetric flattening
+suffices. We also give an explicit family for which the identity is a local
+maximum under complex changes of basis at every finite tensor power.
+A fixed invertible filter improves the score already at one copy.
+This second result concerns optimization on an orbit without a rank cap.
+\end{abstract}
+
+\section{The approximation problem}
+For positive integers $m,s,t$, write
+\[
+ M=M_{m,s,t}=\sum_{\ell=1}^m\sum_{x=1}^s\sum_{z=1}^t
+ e_{\ell x}\otimes e_{\ell z}\otimes e_{xz}.
+\]
+Work over $\CC$, with Hermitian products linear in the second argument.
+Write $L(X)=\ip M X$ and $A(X)=|L(X)|^2/\norm X_\F^2$, with $A(0)=0$.
+Thus $\min_{\lambda\in\CC}\norm{M-\lambda X}_\F^2=mst-A(X)$.
+The border rank $\br(X)$ is the least $r$ allowing a limit of sums of
+$r$ decomposable tensors. The three mode ranks are the matrix ranks of the
+three one-versus-two flattenings. Each is at most $\br(X)$.
+\begin{theorem}\label{main}
+Suppose $\br(X)\le r$ and one mode rank is at most four. Then
+\[
+ A(X)\le r/h,\qquad h=\frac{9+\sqrt{39}}{24}.
+\]
+In particular, if $\br(X)\le4$, then $A(X)\le 4/h <6.30<4^{4/3}$.
+\end{theorem}
+For $M_{2,2,2}$, Lemma~\ref{short} gives the stronger bound $A(X)\le6$ at border rank four.
+Four distinct summands give score four, leaving a gap to the bound.
+For border rank at most five, any violation of $A(X)\le5^{4/3}$ must
+have all three mode ranks five, since $5/h<5^{4/3}$.
+
+Denker et al.~\cite[Appendix G]{DSKG} study the normalized overlap
+$A(X)/(mst)$ and report numerical searches for matrix multiplication tensors.
+Bl{\"a}ser, Christandl and Zuiddam~\cite{BCZ} prove border support rank seven
+for $M_{2,2,2}$. Here the support may change.
+Our skew flattening is related to the exterior-power methods of~\cite{LM}.
+The proof is self-contained. Coefficient error gives no uniform relative
+guarantee over input pairs. We do not settle $A(X)\le\br(X)^{4/3}$ in general.
+\newpage
+\section{The two ends of a shared index}
+Fix the format and the mode of rank at most four. Maximize $A$ on the feasible
+unit sphere. Both constraints are closed, so this set is compact and contains a target coordinate tensor
+for $r\ge1$. The zero case is immediate. Choose phase so $L(X)=\sqrt A>0$.
+A map on any one mode preserves the rank bounds. Differentiate the
+quotient at $X$ along $HX$ and $iHX$, with $H$ acting on that mode.
+This gives the complex identity
+\[
+ L(HX)=\sqrt A\,\ip X{HX}.
+\]
+Use orthonormal eigenvectors of the three mode Gram matrices on their
+positive supports to write
+\[
+ X=\sum_{i,j,k}T_{ijk}U_i\otimes V_j\otimes W_k .
+\]
+Here the factors have shapes $m\times s,m\times t,s\times t$.
+Denote the positive eigenvalue lists by $p,q,f$, of lengths $a,b,c$.
+For example $\sum_{j,k}T_{ijk}\overline{T_{i'jk}}=p_i\delta_{ii'}$.
+All three lists sum to one. Put
+\begin{align*}
+ K_{ix,jz}&=\sum_k T_{ijk}W_k(x,z),&
+ P&=\diag(p)\otimes I_s,&Q&=\diag(q)\otimes I_t,\\
+ \UU_{ix,\ell}&=U_i(\ell,x),&
+ \VV_{jz,\ell}&=V_j(\ell,z).
+\end{align*}
+Taking $H$ to send a single mode eigenvector to a coordinate vector and to
+annihilate its orthogonal complement gives
+\[
+ K\VV=\sqrt A\,P\overline{\UU},\qquad
+ K^{\mathrm T}\UU=\sqrt A\,Q\overline{\VV}.
+\]
+The bar denotes entrywise conjugation, the superscript $\mathrm T$ ordinary
+transpose, and $*$ adjoint. Computing $\UU^{\mathrm T}K\VV$ in both ways
+gives $E=\UU^{\mathrm T}P\overline{\UU}=\VV^*Q\VV$ of trace one.
+Diagonalize $E$ with a unitary $G$ by replacing $\UU,\VV$ with
+$\UU\overline G,\VV G$. This pair of changes preserves $M$ and the score.
+Here the first factor in $E$ uses an ordinary transpose and its partner
+is entrywise conjugated.
+Every zero diagonal entry kills the corresponding columns on both sides.
+Keep the $k_0$ positive entries $w_\ell$ and denote the columns by
+$u_\ell,v_\ell$. Define probability vectors
+\[
+ y_{\ell j}=\frac{q_j}{w_\ell}\sum_z |V_j(\ell,z)|^2,\qquad
+ \sum_\ell w_\ell y_\ell=q.
+\]
+\begin{lemma}\label{edge}
+On this shared index,
+$\displaystyle w_\ell\le c/A$ and
+$\displaystyle C=\ip{\sum_\ell w_\ell y_\ell}{\sum_\ell y_\ell}\le a/A$.
+\end{lemma}
+\begin{proof}
+Project both ends of the shared index to coordinate $\ell$, obtaining $Y$.
+In $L(Y)$ the second projection is redundant, so stationarity gives
+$L(Y)=\sqrt A\,w_\ell$. The first projection alone leaves squared norm
+$w_\ell$. In the third flattening the restricted target is an identity
+matrix on the surviving coordinates. As $\rank(Y_{(3)})\le c$,
+the nuclear norm bound gives $Aw_\ell^2\le c\norm Y_\F^2\le cw_\ell$.
+\newpage
+For the second estimate, $l_\ell=P^{1/2}\overline{u_\ell}/\sqrt{w_\ell}$
+form an orthonormal system, as do $Q^{1/2}v_\ell/\sqrt{w_\ell}$.
+Conjugating the second stationarity equation shows that
+$(P^{-1/2}K)^*l_\ell=\sqrt A\,Qv_\ell/\sqrt{w_\ell}$. By Bessel's inequality,
+\[
+ a=\norm{P^{-1/2}K}_\F^2\ge A\sum_\ell
+ \frac{\norm{Qv_\ell}^2}{w_\ell}
+ =A\sum_{\ell,j}q_j y_{\ell j}=AC.
+\]
+The first equality follows from orthonormality of the $W_k$ and the
+squared slice norms $p_i$.
+\end{proof}
+\section{A four-coordinate estimate}
+\begin{lemma}\label{prob}
+If $k_0\ge3$, $b\le4$ and $w_\ell\le h$, then $C\ge h$.
+\end{lemma}
+\begin{proof}
+Pad the vectors by zeros to length four. With the vectors fixed, $C$ is
+linear in the weights. Since $1/2<h<1$, a minimum on the capped simplex is
+attained by assigning $h$ and $\beta=1-h$ to two indices and zero elsewhere.
+Write $x,y$ for their probability vectors and $z$ for any third one.
+Set $p=h x+\beta y$ locally in this proof, and sort all coordinates
+together so $p_1\ge p_2\ge p_3\ge p_4$. Positivity yields
+\[
+ C\ge\ip p{x+y+z}\ge \frac{\norm p^2}{\beta}
+ -d\ip p{hx}+p_4,\qquad d=\beta^{-1}-h^{-1}>0.
+\]
+Since $hx_1\le p_1$, we have $\ip p{hx}\le hp_2+(p_1-p_2)p_1$.
+With $t=p_1+p_2$, this proves
+\[
+ C\ge\frac{p_1^2+p_2^2}h+\frac{p_3^2+p_4^2}{\beta}
+       +d(t-h)p_2+p_4 .
+\]
+Set $D=12h\beta-1$ and $t_0=h(3+2h-6h^2)/D$. Completing squares
+writes the right side as
+\begin{align*}
+ &h+\frac{\beta(-96h^2+72h-7)}{8D}
+       +\frac{D(t-t_0)^2}{8h\beta^2}\\
+ &\quad+\frac2h\left(p_2-\frac t2+\frac{hd(t-h)}4\right)^2
+       +\frac2\beta\left(p_4-\frac{1-t}2+\frac\beta4\right)^2 .
+\end{align*}
+Now $96h^2-72h+7=0$ and $40/63<h<2/3$ gives $D>0$.
+\end{proof}
+If $A>r/h$, label the small mode as the second end of either incident
+index. Lemma~\ref{edge} gives $w_\ell<h$ and $C<h$ since $a,c\le r$.
+By Lemma~\ref{prob} each incident index has at most two active coordinates.
+The two unitary changes act on distinct factors at their common mode,
+so both reductions hold simultaneously.
+\newpage
+\section{The two short indices}
+\begin{lemma}\label{short}
+In format $M_{2,2,n}$, $A(X)\le 3r/2$ whenever $\br(X)\le r$.
+\end{lemma}
+\begin{proof}
+Let $W_a$ denote $v\mapsto e_a\times v$ on $\CC^3$ with the bilinear
+cross product. Use the following matrix, written in $3\times3$ blocks,
+where $\mathrm i^2=-1$.
+\[
+ B=\begin{pmatrix} W_3&W_1-\mathrm i W_2\\
+ W_1+\mathrm i W_2&-W_3\end{pmatrix}.
+\]
+Direct multiplication gives $(B^*B-I)(B^*B-4I)=0$ and $\tr(B^*B)=12$.
+The singular values are $2,2,1,1,1,1$. Slice $X$ at the common mode
+of the two short indices and put
+$\LL(X)=\sum_{i,j=1}^2 X_{ij}\otimes B_{ij}$.
+For a decomposable tensor this is a rank-one matrix tensored with a
+skew-symmetric three-by-three matrix. Hence $\rank\LL(X)\le2r$, also
+on taking limits. After row and column permutations $\LL(M)$ is the
+direct sum of $n$ copies of $B$.
+
+Independently choose uniform signed permutation matrices on the three
+shared indices, applying each at both ends. Write $g$ for the resulting
+unitary action. Sign averaging kills all unmatched indices. Permuting
+the remaining coordinates uniformly gives $\E gX=L(X)M/(4n)$.
+In the norm of $\LL(gX)$ the two external mode actions are isometries.
+At the sliced mode, the signs kill cross terms between distinct slices,
+and the permutations distribute each slice uniformly over four positions.
+Thus $\E\norm{\LL(gX)}_\F^2=\norm B_\F^2\norm X_\F^2/4=3\norm X_\F^2$.
+Using the nuclear norm and Cauchy--Schwarz gives
+\[
+ 2|L(X)|=\norm{\E\LL(gX)}_*
+  \le \E\norm{\LL(gX)}_*
+  \le\sqrt{2r\,\E\norm{\LL(gX)}_\F^2}.
+\]
+Squaring proves the claim.
+\end{proof}
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Project away the zero coordinates from Section 3 and pad with zeros
+to get the two short indices of Lemma~\ref{short}. These maps preserve
+the score and cannot increase border rank. Thus $A\le3r/2<r/h$,
+contradicting the assumed violation.
+\end{proof}
+\newpage
+\section{A finite separation between two error tests}
+For $P=M_{2,2,2}/\sqrt8$, Lemma~\ref{short} gives $A(X)\le6$ for $\br(X)\le4$. Optimizing the scalar as in Section 1 gives
+\[
+ \min_{\br(X)\le4}\norm{P-X}_\F\ \ge\
+ \sqrt{1-6/8}=1/2.
+\]
+Compare a test in the symmetric power of the ambient tensor space.
+For each integer $m\ge1$, let $W$ be the complex span of
+\[
+ [z^j](P+zY)^{\otimes m},\quad \lceil m/2\rceil\le j\le m,\quad
+ \rank_{\rm tensor}(Y)\le4 .
+\]
+The bracket denotes coefficient extraction. The distance from
+$P^{\otimes m}$ to $W$ is zero for every $m$.
+
+Indeed, split the eight summands of $P$ into two groups of four with
+sums $U,V$. In the symmetric algebra, $W$ contains $P^{m-j}U^j$ and
+$P^{m-j}V^j$ for all indicated $j$ by the binomial formula.
+Every monomial $U^iV^{m-i}$ contains at least $\lceil m/2\rceil$ factors
+of one of the two vectors. If it is $U$, replace $V$ by $P-U$ and
+expand. Every term belongs to $W$. The other case is symmetric.
+Now expand $P^m$. The argument applies whenever $P$ splits into two
+terms satisfying the rank cap. The span allows linear combinations of coefficients from different
+directions. Membership of $P^{\otimes m}$ in it need not give a single
+rank-four approximation to $P$, so there is no conflict with the distance
+bound. This example gives no asymptotic separation as the size grows.
+
+\section{Local maximization on an orbit}
+We next vary three local maps while holding the input tensor fixed.
+No border rank constraint on this input is intended. Use bit indices
+and write
+\[
+ E(B)_{ix,jk,yz}=B_{ij}B_{xy}B_{kz},\qquad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Z=\diag(1,-1),\quad M=E(I).
+\]
+Set $T=M+t(E(X)+E(Z))$, $p=t^2$ and $D=1+2p$.
+Use $M^{\otimes N}$ as target for $N$ copies, grouping by vertex.
+\begin{theorem}\label{trap}
+For $23/50\le t\le93/200$ and every positive integer $N$, the identity
+triple is a local but not global maximum of
+\[
+ (G_A,G_B,G_C)\longmapsto
+ A((G_A\otimes G_B\otimes G_C)T^{\otimes N}),\qquad
+ G_v\in{\rm GL}_{4^N}(\CC).
+\]
+The neighborhood may depend on $N$ and $t$.
+\end{theorem}
+\newpage
+\subsection{Second variation}
+Use $Y=T^{\otimes N}/D^N$ and $R=M^{\otimes N}-Y$. The three terms
+defining $T$ are orthogonal, each unscaled term having squared norm eight.
+The reduced matrix at each vertex of $T$ is $2D I_4$.
+Indeed a cross term traces an entire edge with orthogonal labels,
+and each diagonal term has scalar reduction. The same contraction
+between $M$ and $T$ gives $2I_4$. Tensoring these identities gives
+$\ip R{H_vY}=0$ for every one-vertex matrix $H_v$.
+For $G_v=I+sH_v$, $s$ real, the quadratic coefficient of squared error is
+\[
+ Q=\norm{\sum_v H_vY}_\F^2-2\operatorname{Re}
+          \sum_{u<v}\ip R{H_uH_vY}.
+\]
+Use $P_0=I,P_1=X,P_2=Z,P_3=XZ$, with multiplication up to sign
+given by bitwise exclusive or $\oplus$. For each $(a,b)$ in
+$\{0,1,2,3\}^2$, take the three basis elements
+\[
+ H_A=P_a\otimes P_b,\quad H_B=P_{a\oplus b}\otimes P_b,\quad
+ H_C=P_{a\oplus b}\otimes P_a .
+\]
+The three edge displacements are $(a,b,0),(a\oplus b,0,b),(0,a\oplus b,a)$.
+They agree modulo the diagonal subgroup of triples $(i,i,i)$.
+Distinct pairs give distinct cosets. Edge matrices are orthogonal, and
+$T,M$ have only diagonal labels. Thus different pairs have no cross
+terms in either part of $Q$. Words of $N$ such pairs give a complete
+basis at each vertex. In a position where two words differ, the displaced
+tensors have disjoint label cosets, and the sum of their displacements
+lies outside the diagonal subgroup. Thus the Gram term vanishes there
+by $\tr(P_i^*P_j)=2\delta_{ij}$, and the double action is orthogonal
+to both diagonal tensors. Either zero factor kills the whole contraction.
+
+For a letter and edge $uv$, put
+$g=\ip{H_u T}{H_v T}/(8D)$, $b'=\ip M{H_uH_vT}/8$,
+$H_v^{\mathrm T}=\epsilon_v H_v$.
+Write $\lambda=1/D,\ \mu=2t/D,\ \eta=(1-2p)/D,\ \xi=2p/D$.
+\begin{center}
+\begin{tabular}{c|c|c|c}
+type (count)&negative signs&$(g,b')$ on $e$&other edges\\\hline
+zero (1)&none&$(1,1)$&$(1,1)$ twice\\
+$S_e$ (6)&none&$(\lambda,1)$&$(\mu,t)$ twice\\
+$W_e$ (3)&ends of $e$&$(-\eta,1)$&$(0,0)$ twice\\
+$D_e$ (6)&ends of $e$&$(-\xi,0)$&$(0,t),(0,-t)$
+\end{tabular}
+\end{center}
+To obtain the table, multiply the edge labels $I,X,Z$ on the left
+by the operator at the first endpoint and on the right by the transpose
+at the second. Each equal label contributes two to the edge inner product
+before its sign. For instance $(0,1)$ gives $I\otimes X,X\otimes X,
+X\otimes I$. On $AC$ the contributions to $Dg$ are $1,p,-p$.
+On the other two edges they are $t,t,0$. More explicitly, on $AB,AC,BC$ the $S$ labels $(a,b)$
+are $(i,0),(0,i),(i,i)$ respectively for $i=1,2$.
+Taking $i=3$ gives the $W$ labels. The remaining six are $D$
+with the special edge given by the two negative signs.
+\newpage
+For a word multiply $g,b',\epsilon_v$ separately over letters.
+In $Q/\norm Y_\F^2$ each word yields two real symmetric matrices
+with unit diagonal. Their off-diagonal entries on $uv$ are
+\[
+ (1+\epsilon_u)g-b'\quad\text{and}\quad(1-\epsilon_u)g+b',
+\]
+for the real and imaginary coefficients respectively. Indeed moving
+$H_u$ to the first argument gives the factor $\epsilon_u$ in the
+$Y$ part of the residual term. If the two signs differ then $g=0$.
+
+\subsection{Positivity and the kernel}
+Discard zero letters and denote the remaining length by $n$.
+The all-zero word gives two all-ones matrices, of total nullity four.
+For the rest use $p<11/50$, $\mu<2/3$, $\xi<1/3$ and $0<\eta<1$.
+
+\paragraph{Only $S_e$ with a common $e$.}
+The imaginary matrix has entries $1,t^n,t^n$ off the diagonal,
+so is positive semidefinite of nullity one. The real entries are
+$s=2/D^n-1$ and twice $r=2\mu^n-t^n$. Since $-1<s<1$,
+positive definiteness reduces to $1+s>2r^2$, equivalently
+\[
+ 2(2t/\sqrt D)^n-(t\sqrt D)^n<1
+\]
+(the left side is positive). For $n=1$ the squared comparison has
+difference $D-p(3-2p)^2=(1-2p)(1-5p+2p^2)>0$, by substitution at
+$p=(93/200)^2$ and monotonicity of the last factor.
+For $n=2$, $8p/D-pD$ increases up to $p=1/4$ by differentiation,
+where it is less than one. For $n\ge3$ use $4p/D\le11/18$
+and $4(11/18)^3<1$.
+
+\paragraph{Only $S$ with more than one special edge.}
+For each edge let $k\ge1$ count the letters special elsewhere.
+The imaginary entries are $t^k<1/2$, the real entries
+$2(2t)^k/D^n-t^k$. For $n\ge3$ the latter have absolute value
+below $1/2$. Indeed the lower bound is $-t^k$ and for $k=1,2,3$
+an upper bound is
+$2(93/100)^k/(1+2(23/50)^2)^3-(23/50)^k<1/2$.
+For $k\ge4$ use $2(2/3)^4<1/2$. Thus both are strictly diagonally
+dominant. For $n=2$ the counts are $1,1,2$. The first two real
+entries coincide and have modulus below $2/3$ by the same bound
+with denominator exponent two. The third lies in $(0,1)$ since
+$D<2$ and $2\mu^2<1$. The preceding determinant test applies.
+\newpage
+\paragraph{At least one $W_e$.}
+Only edge $e$ can survive. Two distinct $W$ types give zero entries.
+If a $D_e$ occurs, then $b'=0$ on $e$ and $2|g|\le2\xi<1$.
+If $D$ letters occur only on other edges and at least one occurs,
+then $g=0$ on $e$ and $|b'|\le t<1$.
+With no $D$ letters and only one $W$ type, let $k$ count
+the $S$ letters special elsewhere.
+The two moduli on $e$ are $t^k$ and $\big|2|g|-t^k\big|$, since the sign
+of $g$ is the transpose sign at either end. For $k=0$ exactly one
+modulus is one since $0<|g|<1$. For $k\ge1$ use $|g|\le\mu^k$,
+$2\mu-t<1$ and $2\mu^2<1$.
+
+\paragraph{Some $D$ and no $W$.}
+Two distinct $D$ types leave at most one $b'$ of modulus at most $t$
+and no $g$. Otherwise let $e$ be the common special edge of $j$ letters
+of type $D$. On it $b'=0$ and $g$ has sign $(-1)^j$.
+Elsewhere $g=0$ and the product of the two $b'$ has sign $(-1)^j$.
+Thus in either matrix the product of the three entries is nonnegative,
+and their moduli are bounded by $2\xi,t,t$. All two-row principal
+minors are positive and the determinant exceeds $1-4/9-1/2>0$.
+
+\paragraph{Passing from the Hessian to a local maximum.}
+For each edge, either of its two $S$ letters, its $W$ letter or zero
+can occur at each position in a null word. Excluding the all-zero
+word gives $4^N-1$ such words per edge, each contributing one real
+dimension. The kernel therefore has dimension $4+3(4^N-1)$.
+Complex vertex scalars with product one supply four dimensions.
+On each edge apply $U,\overline U$ at its two ends, with $U$ special
+unitary of size $2^N$. These paired actions fix the target and preserve
+norms. Their traceless skew-Hermitian generators are independent
+of each other and of the scalar directions by partial traces at each
+vertex. These symmetries exhaust the kernel.
+On a real linear complement the quadratic form is positive definite,
+giving a strict local error minimum there. Multiplying the affine
+slice through the identity on the left by the symmetry group gives
+an invertible derivative in local coordinates. The inverse function
+theorem and error invariance give a local minimum in the full space.
+The optimal scalar varies continuously near the identity and equals
+one there for $Y$. Absorb it into one vertex to obtain the local
+score maximum.
+
+\newpage
+\subsection{An explicit improvement}
+Let $H=196I_4+7(X\otimes I+I\otimes X)-12X\otimes X$,
+whose least eigenvalue is 170. Put $V=(H\otimes H\otimes H)T$.
+To compare $A(V)$ with $A(T)=8/D$, compute
+\[
+ P(t)=D\ip M V^2-8\norm V_\F^2.
+\]
+All data are real. In a real orthonormal eigenbasis of $X$, put
+$h(a,b)=196+7(a+b)-12ab$. For $a,b,c\in\{-1,1\}$ write
+\begin{align*}
+ v&=h(a,b)h(a,c)h(b,c)(1+tabc),\\
+ w&=t\,h(a,b)h(-a,c)h(-b,-c).
+\end{align*}
+Indeed $I,X$ match signs across an edge while $Z$ flips signs
+in the standard real Hadamard basis. The matched and flipped
+coordinates are disjoint, giving $\ip M V=\sum v$ and
+$\norm V_\F^2=\sum(v^2+w^2)$ over the eight choices.
+For $u=50t-23$ the coefficients of $50^4P(t)/12544$ in ascending
+powers of $u$ are
+\[
+\begin{gathered}
+ 22782190357718,\quad 622235336945264,\quad -67168573858848,\\
+ -747207044584,\quad 98196098 .
+\end{gathered}
+\]
+On $0\le u\le2$ use $u^2\le2u$ and $u^3\le4u$ to get a lower bound
+$22782190357718+484909361049232u>0$.
+Thus the improvement holds up to $t=1/2$, although we use local
+maximality only on the interval of Theorem~\ref{trap}.
+Changing just one copy improves every power by multiplicativity
+of the score on tensor products with product targets.
+This completes the proof of Theorem~\ref{trap}. \hfill$\square$
+
+
+\paragraph{Verification.}
+The accompanying scripts check the square completion and the small
+matrix identities exactly and test the complex endpoint equations
+numerically. They also check the one-copy table, sample the Hessian
+at one and two copies, and recover the improvement polynomial twice.
+Run \texttt{python3 verify.py} in the release archive. In \texttt{checks/},
+\texttt{joint.py} computes the table by direct contraction, while
+\texttt{interval.py} and \texttt{dual.py} use coordinates and sign sums,
+respectively. The proofs do not rely on floating-point tests.
+{\small\paragraph{Contributions.}
+Zhonghan Wang selected the problem and directed the study of fixed
+error and four products. OpenAI Codex developed the derivations,
+wrote the code and drafted and revised the paper. Google Gemini
+reviewed an anonymous draft.
+\href{https://github.com/Wangzhonghan311/matrix-multiplication-overlap/releases/tag/v1.0.0}{Code and checks}
+are available under Apache 2.0. The paper is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+\begin{thebibliography}{3}
+\bibitem{DSKG} S. Denker, I. Septembre, R. Krebs and O. G{\"u}hne.
+Quantifying the dimensionality of multiparticle entanglement via partition rank.
+\href{https://arxiv.org/abs/2608.23399}{arXiv:2608.23399} (2026).
+\bibitem{BCZ} M. Bl{\"a}ser, M. Christandl and J. Zuiddam.
+The border support rank of two-by-two matrix multiplication is seven.
+\href{https://arxiv.org/abs/1705.09652}{arXiv:1705.09652} (2017).
+\bibitem{LM} J. M. Landsberg and M. Micha{\l}ek.
+A $2n^2-\log(n)-1$ lower bound for the border rank of matrix multiplication.
+\href{https://arxiv.org/abs/1608.07486}{arXiv:1608.07486} (2016).
+\end{thebibliography}
+\end{document}
